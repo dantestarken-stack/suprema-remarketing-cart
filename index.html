@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estratégia de Remarketing — Suprema Pizza</title>
+  <meta name="description" content="Estratégia de remarketing para clientes que adicionaram pizza ao carrinho e não compraram.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bege: #FFEBDC;
+      --bege-claro: #FFF5EC;
+      --vermelho: #D02424;
+      --preto: #111111;
+      --cinza-escuro: #1a1a1a;
+      --cinza-claro: #666;
+      --verde: #25D366;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bege-claro);
+      color: var(--preto);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ============ HEADER ============ */
+    header {
+      background: var(--preto);
+      color: white;
+      padding: 36px 0 32px;
+      text-align: center;
+    }
+
+    header .logo {
+      max-width: 130px;
+      margin-bottom: 18px;
+      filter: brightness(0) invert(1);
+    }
+
+    header .selo {
+      display: inline-block;
+      background: var(--vermelho);
+      color: white;
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    header .subtitulo {
+      font-size: 14px;
+      color: #ccc;
+      font-weight: 400;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    /* ============ SECTION GENÉRICA ============ */
+    section {
+      padding: 32px 0 12px;
+    }
+
+    section h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--preto);
+      margin-bottom: 18px;
+      letter-spacing: -0.3px;
+    }
+
+    section h2 .emoji {
+      margin-right: 8px;
+    }
+
+    section p {
+      font-size: 15px;
+      color: #333;
+      margin-bottom: 14px;
+    }
+
+    section p strong {
+      font-weight: 700;
+      color: var(--preto);
+    }
+
+    /* ============ INTRO ============ */
+    .intro {
+      text-align: center;
+      padding: 28px 0 16px;
+    }
+
+    .intro h2 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .intro p {
+      max-width: 520px;
+      margin: 0 auto 12px;
+      color: #444;
+    }
+
+    /* ============ CARD INFO ============ */
+    .info-card {
+      background: white;
+      border-radius: 20px;
+      padding: 26px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    .info-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--preto);
+    }
+
+    .info-card p {
+      font-size: 14.5px;
+      color: #555;
+    }
+
+    /* ============ ESTRATÉGIA — PASSOS ============ */
+    .passos-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .passo {
+      background: white;
+      border-radius: 16px;
+      padding: 18px 18px 18px 64px;
+      position: relative;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .passo .numero {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      width: 34px;
+      height: 34px;
+      background: var(--bege);
+      color: var(--preto);
+      font-weight: 700;
+      font-size: 16px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .passo h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .passo p {
+      font-size: 13.5px;
+      color: #666;
+      margin: 0;
+    }
+
+    /* ============ CRIATIVOS ============ */
+    .criativo {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.07);
+    }
+
+    .criativo-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .criativo-numero {
+      background: var(--vermelho);
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .criativo-titulo h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--preto);
+      line-height: 1.2;
+    }
+
+    .criativo-titulo .alavanca {
+      font-size: 12px;
+      color: var(--vermelho);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-top: 2px;
+    }
+
+    .video-wrapper {
+      background: var(--preto);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      display: block;
+      cursor: pointer;
+    }
+
+    .criativo-info {
+      background: var(--bege-claro);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .criativo-info .frase {
+      font-size: 15px;
+      color: var(--preto);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .criativo-info .frase strong {
+      font-weight: 700;
+    }
+
+    .criativo-info .label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--vermelho);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .criativo-info .quando {
+      font-size: 13.5px;
+      color: #555;
+      padding-top: 12px;
+      border-top: 1px solid #ead4c0;
+      margin-top: 12px;
+    }
+
+    .criativo-info .quando strong {
+      color: var(--preto);
+    }
+
+    /* ============ COMO VAMOS USAR ============ */
+    .como-usar {
+      background: var(--preto);
+      color: white;
+      padding: 32px 24px;
+      border-radius: 24px;
+      margin: 24px 0;
+    }
+
+    .como-usar h2 {
+      color: white;
+      margin-bottom: 18px;
+    }
+
+    .como-usar ul {
+      list-style: none;
+    }
+
+    .como-usar li {
+      padding: 10px 0 10px 28px;
+      position: relative;
+      color: #ddd;
+      font-size: 14.5px;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .como-usar li:last-child { border-bottom: 0; }
+
+    .como-usar li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      color: var(--bege);
+      font-weight: 700;
+    }
+
+    .como-usar li strong {
+      color: var(--bege);
+      font-weight: 600;
+    }
+
+    /* ============ APROVAÇÃO ============ */
+    .aprovacao {
+      background: var(--preto);
+      color: white;
+      padding: 40px 22px;
+      text-align: center;
+      border-radius: 24px;
+      margin: 28px 0 20px;
+    }
+
+    .aprovacao h2 {
+      color: white;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .aprovacao p {
+      color: #ccc;
+      margin-bottom: 22px;
+      font-size: 14.5px;
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .botoes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .btn {
+      padding: 16px 24px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      border: none;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
+
+    .btn-aprovar { background: var(--verde); color: white; }
+    .btn-ajuste { background: var(--bege); color: var(--preto); }
+
+    .rodape {
+      text-align: center;
+      padding: 24px 0;
+      color: var(--cinza-claro);
+      font-size: 12px;
+    }
+
+    .rodape strong { color: var(--vermelho); }
+
+    /* ============ DESTAQUE BOX ============ */
+    .destaque {
+      background: linear-gradient(135deg, var(--bege) 0%, #ffd9bb 100%);
+      border-radius: 18px;
+      padding: 22px 20px;
+      margin: 16px 0;
+      border-left: 4px solid var(--vermelho);
+    }
+
+    .destaque .titulo {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--vermelho);
+      margin-bottom: 8px;
+    }
+
+    .destaque p {
+      font-size: 15px;
+      color: var(--preto);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    @media (max-width: 480px) {
+      header h1 { font-size: 22px; }
+      section h2 { font-size: 19px; }
+      .criativo { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <img src="assets/logo-suprema.png" alt="Suprema Pizza" class="logo">
+      <div class="selo">Estratégia · Tráfego Pago</div>
+      <h1>Reativando quem quase comprou</h1>
+      <p class="subtitulo">Como vamos transformar carrinhos abandonados em pedidos finalizados — com 3 criativos prontos pra rodar.</p>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- INTRO -->
+    <section class="intro">
+      <h2>Olá, Toko! 👋</h2>
+      <p>Você me pediu pra trabalhar com remarketing para clientes que adicionam pizza no carrinho mas não finalizam. Pensei na estratégia, produzi os 3 criativos e tô aqui pra te explicar a lógica antes de subirmos no Meta Ads.</p>
+    </section>
+
+    <!-- A IDEIA POR TRÁS DA IDEIA -->
+    <section>
+      <h2><span class="emoji">🧠</span>A ideia por trás da ideia</h2>
+
+      <div class="info-card">
+        <h3>Quem é esse cliente?</h3>
+        <p>É alguém que <strong>já te conhece</strong>, <strong>já entrou no seu cardápio</strong>, <strong>já escolheu o sabor e o tamanho</strong> — e ia comprar. Algo interrompeu: o filho chamou, o telefone tocou, a vontade passou, ficou indeciso na hora de pagar. <strong>Ele NÃO precisa que a gente apresente a Suprema. Ele já te conhece.</strong></p>
+      </div>
+
+      <div class="info-card">
+        <h3>Por isso o anúncio não pode ser igual aos outros</h3>
+        <p>Se a gente mostrar pra ele "Conheça a Suprema!" — ele já conhece. Se mostrar variedade de sabores — ele já escolheu. Esse cliente precisa de <strong>3 coisas específicas</strong>: voltar a sentir fome instantânea, lembrar que tava quase lá, e ter uma razão pra agir AGORA em vez de adiar.</p>
+      </div>
+
+      <div class="destaque">
+        <div class="titulo">A grande sacada</div>
+        <p>Quando alguém quase compra e desiste, ele não tá indeciso — ele tá distraído. O criativo certo é o que <strong>traz ele de volta pro estado em que estava</strong>, não o que tenta convencer de novo.</p>
+      </div>
+    </section>
+
+    <!-- AS 3 ALAVANCAS -->
+    <section>
+      <h2><span class="emoji">🎯</span>As 3 alavancas psicológicas</h2>
+      <p>Como cada cliente abandonou por motivos diferentes, criei 3 criativos com gatilhos psicológicos distintos. O Meta Ads rotaciona entre eles e otimiza o que mais converte:</p>
+
+      <div class="passos-grid">
+        <div class="passo">
+          <div class="numero">1</div>
+          <h4>Endowment Effect (a pizza já é dele)</h4>
+          <p>Cliente que escolheu sabor cria posse psicológica. Lembrar que <em>"a pizza tá te esperando"</em> reativa esse sentimento de "já é minha".</p>
+        </div>
+        <div class="passo">
+          <div class="numero">2</div>
+          <h4>Urgência (cozinha rodando agora)</h4>
+          <p>Pressão temporal real. Pizzaria tem horário pra fechar. <em>"Pede agora antes que feche"</em> tira a opção de adiar — decisão precisa ser AGORA.</p>
+        </div>
+        <div class="passo">
+          <div class="numero">3</div>
+          <h4>Loss Aversion (outros pedindo)</h4>
+          <p>Medo de perder pesa 2x mais que prazer de ganhar. <em>"Tem alguém pedindo a sua"</em> aciona o medo de ficar sem — gatilho do sistema 1.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OS 3 CRIATIVOS -->
+    <section>
+      <h2><span class="emoji">🎬</span>Os 3 criativos prontos pra rodar</h2>
+
+      <!-- CRIATIVO 1 -->
+      <div class="criativo">
+        <div class="criativo-header">
+          <div class="criativo-numero">1</div>
+          <div class="criativo-titulo">
+            <h3>Sua fatia tá te esperando</h3>
+            <div class="alavanca">Alavanca: Endowment Effect</div>
+          </div>
+        </div>
+        <div class="video-wrapper">
+          <video src="assets/01-endowment.mp4" controls preload="metadata"></video>
+        </div>
+        <div class="criativo-info">
+          <span class="label">O que fala</span>
+          <div class="frase">"Sua fatia tá te esperando..." <strong>→ "Volta lá e finaliza o pedido."</strong></div>
+          <div class="quando"><strong>Funciona melhor:</strong> 24-48h depois do abandono. Cliente ainda lembra que tava pedindo. Hora do jantar é peak.</div>
+        </div>
+      </div>
+
+      <!-- CRIATIVO 2 -->
+      <div class="criativo">
+        <div class="criativo-header">
+          <div class="criativo-numero">2</div>
+          <div class="criativo-titulo">
+            <h3>Forno aberto. Cozinha rodando.</h3>
+            <div class="alavanca">Alavanca: Urgência / Deadline</div>
+          </div>
+        </div>
+        <div class="video-wrapper">
+          <video src="assets/02-urgencia.mp4" controls preload="metadata"></video>
+        </div>
+        <div class="criativo-info">
+          <span class="label">O que fala</span>
+          <div class="frase">"Forno aberto. Cozinha rodando." <strong>→ "Pede agora antes que feche."</strong></div>
+          <div class="quando"><strong>Funciona melhor:</strong> entre 19h e 22h — peak de pedido de pizza. Pressão temporal verdadeira porque a cozinha realmente fecha.</div>
+        </div>
+      </div>
+
+      <!-- CRIATIVO 3 -->
+      <div class="criativo">
+        <div class="criativo-header">
+          <div class="criativo-numero">3</div>
+          <div class="criativo-titulo">
+            <h3>Tem alguém pedindo a sua agora</h3>
+            <div class="alavanca">Alavanca: Loss Aversion</div>
+          </div>
+        </div>
+        <div class="video-wrapper">
+          <video src="assets/03-loss-aversion.mp4" controls preload="metadata"></video>
+        </div>
+        <div class="criativo-info">
+          <span class="label">O que fala</span>
+          <div class="frase">"Tem alguém pedindo a sua agora." <strong>→ "Não deixa essa passar."</strong></div>
+          <div class="quando"><strong>Funciona melhor:</strong> sexta a domingo à noite, quando realmente tem mais gente pedindo — mensagem fica verdadeira e o gatilho é forte.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO VAMOS USAR -->
+    <section>
+      <div class="como-usar">
+        <h2><span class="emoji">⚙️</span>Como vamos rodar no Meta Ads</h2>
+        <ul>
+          <li><strong>Público:</strong> apenas quem adicionou ao carrinho nos últimos 7 dias e não comprou</li>
+          <li><strong>Exclusão:</strong> compradores dos últimos 60 dias (pra não duplicar)</li>
+          <li><strong>Rotação:</strong> os 3 criativos rodam ao mesmo tempo, o Meta Ads otimiza qual entrega mais resultado</li>
+          <li><strong>Frequência baixa:</strong> máximo 2-3 vezes por pessoa na semana (pra não saturar)</li>
+          <li><strong>Orçamento sugerido:</strong> R$ 30-50/dia (público é pequeno, não precisa de mais)</li>
+          <li><strong>Métrica de sucesso:</strong> custo por pedido finalizado (CPL) — meta inicial &lt; R$ 8</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- POR QUE VAI FUNCIONAR -->
+    <section>
+      <h2><span class="emoji">💡</span>Por que essa estratégia tende a converter bem</h2>
+
+      <div class="info-card">
+        <h3>1. CAC zerado</h3>
+        <p>Esse público <strong>já entrou no seu cardápio sozinho</strong>. Não precisamos pagar pra apresentar a Suprema — só pra trazer de volta. Em remarketing, o custo por venda costuma cair entre <strong>50-70% comparado a tráfego frio</strong>.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>2. A mensagem é honesta</h3>
+        <p>Não inventamos urgência fake nem mentimos que tem promoção que não tem. A cozinha realmente fecha hora. Tem realmente outros clientes pedindo. A pizza realmente tá no carrinho dele. <strong>Honestidade que vende.</strong></p>
+      </div>
+
+      <div class="info-card">
+        <h3>3. 3 ângulos pra 3 perfis</h3>
+        <p>Cliente esquecido responde melhor ao Endowment ("ah, é mesmo, tava pedindo"). Cliente indeciso responde à Urgência ("tem que ser agora"). Cliente competitivo responde ao Loss Aversion ("não vou ficar de fora"). O Meta Ads aprende qual cliente responde a qual e otimiza.</p>
+      </div>
+    </section>
+
+    <!-- APROVAÇÃO -->
+    <section class="aprovacao">
+      <h2>O que acha da estratégia? 🎯</h2>
+      <p>Se fizer sentido pra você, é só dar o ok que a gente sobe os 3 criativos no Meta Ads dessa semana ainda. Se quiser ajustar alguma alavanca ou trocar tom, me chama.</p>
+      <div class="botoes">
+        <a href="https://wa.me/55SEU_NUMERO?text=Toko%3A%20vi%20a%20estrat%C3%A9gia%20de%20remarketing%20e%20curti.%20Pode%20subir%20no%20Meta%20Ads." class="btn btn-aprovar" target="_blank">
+          ✅ Aprovo, pode subir
+        </a>
+        <a href="https://wa.me/55SEU_NUMERO?text=Toko%3A%20vi%20a%20estrat%C3%A9gia%20de%20remarketing%2C%20queria%20comentar%20uma%20coisa%3A" class="btn btn-ajuste" target="_blank">
+          ✏️ Tenho um comentário
+        </a>
+      </div>
+    </section>
+
+    <div class="rodape">
+      Produzido por <strong>Fenice Lab</strong> · Maio 2026 · Estratégia de remarketing para Suprema Pizza
+    </div>
+
+  </div>
+
+</body>
+</html>
